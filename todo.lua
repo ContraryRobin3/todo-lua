@@ -79,6 +79,14 @@ elseif command == "remove" and arg[2] then
 	else
 		print("Error: Invalid task number.")
 	end
+elseif command == "clear" then
+	for i = #tasks, 1, -1 do
+		if tasks[i].done == true then
+			local removed = table.remove(tasks, i)
+			save_tasks(tasks)
+			print("Removed task #" .. i .. ": " .. removed.desc)
+		end
+	end
 elseif command == "list" or not command then
 	list_tasks(tasks)
 else
