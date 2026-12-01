@@ -21,7 +21,7 @@ local function load_tasks()
 		end
 	end
 
-	file:close()
+	file:close() -- This is equivalent to file.close(file) the : passes the obj as the first arg
 	return tasks
 end
 
